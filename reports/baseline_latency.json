@@ -1,0 +1,9 @@
+{
+  "scope": "in-process single-document classification including OOD and routing, excluding HTTP",
+  "repetitions": 100,
+  "p50_ms": 21.39589999933378,
+  "p95_ms": 23.616979998041643,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "python": "3.12.14"
+}

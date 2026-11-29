@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "incumbent": "C:\\Users\\vanzxje\\.codex\\.chatgpt-projects\\g-p-6ae69f0d8084819196ae1c026cf3dfc7\\outputs\\topic9-reuters\\artifacts\\baseline-v1",
+  "candidate": "C:\\Users\\vanzxje\\.codex\\.chatgpt-projects\\g-p-6ae69f0d8084819196ae1c026cf3dfc7\\outputs\\topic9-reuters\\artifacts\\baseline-v2-verification",
+  "incumbent_metrics": {
+    "macro_f1": 0.3352353075499168,
+    "micro_f1": 0.8308035714285714
+  },
+  "candidate_metrics": {
+    "macro_f1": 0.3351536830431458,
+    "micro_f1": 0.8307139649753031
+  },
+  "candidate_digest": "441f9727104755672b49a1496e2f27f2e4f05fac1fbcefcd034620233115c015",
+  "incumbent_digest": "cc8b194c80682bc3d31b19f5e553d0e5e76f857b92e52e4281610e1b600cd221",
+  "micro_tolerance": 0.005,
+  "macro_tolerance": 0,
+  "evaluation_split": "untouched validation",
+  "created_at": "2026-11-15T06:57:36.538780+00:00"
+}

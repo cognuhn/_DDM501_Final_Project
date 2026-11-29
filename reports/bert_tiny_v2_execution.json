@@ -1,0 +1,32 @@
+{
+  "exit_code": 0,
+  "threshold_policy": "global: min-support=10000 forces global fallback for all labels",
+  "threads": 4,
+  "device": "cpu",
+  "selection_note": "Threshold selected from validation only. Official test evaluated once on 2026-11-19; see bert_tiny_v2_test.json.",
+  "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+  "model": "google/bert_uncased_L-2_H-128_A-2",
+  "elapsed_seconds": 369.2517729,
+  "test_evaluation": {
+    "evaluated_on": "2026-11-19",
+    "split": "test",
+    "sample_count": 3019,
+    "report": "reports/bert_tiny_v2_test.json",
+    "test_used_for_model_selection": false,
+    "leaf_metrics": {
+      "micro_f1": 0.8643040021560436,
+      "macro_f1": 0.5037455200596297,
+      "samples_f1": 0.9000045080886031,
+      "hamming_loss": 0.0037061573000625667,
+      "exact_set_accuracy": 0.8290824776416031
+    },
+    "derived_parent_metrics": {
+      "micro_f1": 0.9526570048309179,
+      "macro_f1": 0.7797885039256212,
+      "samples_f1": 0.9521585513967097,
+      "hamming_loss": 0.01391189135475323,
+      "exact_set_accuracy": 0.9271281881417688
+    },
+    "threshold_policy": "global threshold selected on validation; min_support=10000 forced global fallback for all 90 labels"
+  }
+}

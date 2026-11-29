@@ -1,0 +1,98 @@
+{
+  "input_type": "synthetic financial sentence for explanation verification",
+  "lime": {
+    "label": "earn",
+    "method": "LIME local surrogate; perturbation dependent",
+    "local_surrogate_r2": 0.8296685818878906,
+    "samples": 500,
+    "features": [
+      {
+        "feature": "earnings",
+        "weight": 0.19274678139694207
+      },
+      {
+        "feature": "profit",
+        "weight": 0.14702593820951912
+      },
+      {
+        "feature": "quarterly",
+        "weight": 0.11101762252166504
+      },
+      {
+        "feature": "and",
+        "weight": -0.0936105615746733
+      },
+      {
+        "feature": "increased",
+        "weight": 0.05806083710361587
+      },
+      {
+        "feature": "sales",
+        "weight": 0.05485951982263498
+      },
+      {
+        "feature": "listed",
+        "weight": -0.04200267793777677
+      },
+      {
+        "feature": "reported",
+        "weight": 0.038972008958195095
+      },
+      {
+        "feature": "higher",
+        "weight": 0.022463684076422078
+      },
+      {
+        "feature": "after",
+        "weight": -0.015219126169362931
+      }
+    ]
+  },
+  "linear": {
+    "label": "earn",
+    "method": "linear_logit_contributions",
+    "intercept": -2.358239981634974,
+    "features": [
+      {
+        "feature": "earnings",
+        "contribution": 1.329518270629845
+      },
+      {
+        "feature": "profit",
+        "contribution": 1.0573820525881943
+      },
+      {
+        "feature": "quarterly",
+        "contribution": 0.5679721650636582
+      },
+      {
+        "feature": "reported",
+        "contribution": 0.4394235871825082
+      },
+      {
+        "feature": "company",
+        "contribution": 0.3514517254623665
+      },
+      {
+        "feature": "sales",
+        "contribution": 0.33390369236886563
+      },
+      {
+        "feature": "higher",
+        "contribution": 0.2914650397676891
+      },
+      {
+        "feature": "increased",
+        "contribution": 0.25993887058092385
+      },
+      {
+        "feature": "strong",
+        "contribution": 0.167196864073656
+      },
+      {
+        "feature": "and",
+        "contribution": -0.15405572813951438
+      }
+    ]
+  }
+}
