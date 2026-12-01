@@ -1,0 +1,42 @@
+services:
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      REUTERS_ARTIFACT: ${REUTERS_ARTIFACT:-/app/artifacts/baseline-v1}
+      REUTERS_DB: /app/data/events.sqlite3
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - api-data:/app/data
+    restart: unless-stopped
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: ["tracking:/tracking"]
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on: [api, alertmanager]
+  grafana:
+    image: grafana/grafana:11.6.0
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    ports: ["127.0.0.1:9093:9093"]
+    volumes: ["./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+volumes:
+  api-data:
+  tracking:
+  grafana-data:

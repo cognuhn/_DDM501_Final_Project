@@ -1,0 +1,10 @@
+.git
+.venv
+.test-tmp
+.pytest_cache
+**/__pycache__
+data
+artifacts
+reports
+dist
+*.zip
