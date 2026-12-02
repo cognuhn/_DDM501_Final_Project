@@ -1,0 +1,10 @@
+{
+  "uid": "reuters-demo", "title": "Document Classification System operations", "schemaVersion": 39, "version": 1,
+  "refresh": "15s", "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {"id":1,"title":"Routing decisions / second","type":"timeseries","gridPos":{"x":0,"y":0,"w":12,"h":8},"datasource":{"uid":"prometheus"},"targets":[{"expr":"sum by(status)(rate(reuters_predictions_total[5m]))","legendFormat":"{{status}}","refId":"A"}]},
+    {"id":2,"title":"In-process inference p95 seconds","type":"timeseries","gridPos":{"x":12,"y":0,"w":12,"h":8},"datasource":{"uid":"prometheus"},"targets":[{"expr":"histogram_quantile(0.95,sum(rate(reuters_inference_seconds_bucket[5m])) by(le))","refId":"A"}]},
+    {"id":3,"title":"Human feedback / second","type":"timeseries","gridPos":{"x":0,"y":8,"w":12,"h":8},"datasource":{"uid":"prometheus"},"targets":[{"expr":"sum by(decision)(rate(reuters_feedback_total[5m]))","legendFormat":"{{decision}}","refId":"A"}]},
+    {"id":4,"title":"API scrape availability","type":"stat","gridPos":{"x":12,"y":8,"w":12,"h":8},"datasource":{"uid":"prometheus"},"targets":[{"expr":"up{job=\"reuters-api\"}","refId":"A"}]}
+  ]
+}
