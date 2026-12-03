@@ -25,7 +25,23 @@
     .feedback{margin-top:22px;padding-top:20px;border-top:1px solid #edf0f5}.message{min-height:1.4em;margin:12px 0 0;color:#526078}
     .note{margin:18px 2px 0;color:#7c879a;font-size:.85rem;line-height:1.5}
     @media(max-width:640px){.shell{padding:28px 14px 50px}.card{padding:18px}.row{grid-template-columns:1fr;gap:0}}
-  .page-nav{display:flex;justify-content:flex-end;margin-top:24px}.nav-btn{display:inline-flex;gap:12px;text-decoration:none;font-weight:700;color:#3448a7;background:#edf0fb;border:1px solid #d8deef;border-radius:10px;padding:12px 18px}.nav-btn:hover{background:#dfe5fa}</style>
+  .page-nav{display:flex;justify-content:flex-end;margin-top:24px}.nav-btn{display:inline-flex;gap:12px;text-decoration:none;font-weight:700;color:#3448a7;background:#edf0fb;border:1px solid #d8deef;border-radius:10px;padding:12px 18px}.nav-btn:hover{background:#dfe5fa}
+    .result-grid{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:20px;align-items:start;margin-top:12px}
+    .metrics-panel{background:#f5f7fb;border:1px solid #dfe5f0;border-radius:12px;padding:16px;min-width:0}
+    .metrics-panel h2{margin:0 0 6px;font-size:1.05rem}
+    .metrics-panel p{margin:8px 0 0;font-size:.85rem;color:#526078}
+    .metrics-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem;font-variant-numeric:tabular-nums}
+    .metrics-table th,.metrics-table td{text-align:left;padding:8px 4px;border-bottom:1px solid #dfe5f0}
+    .metrics-table td{white-space:nowrap}
+    .metrics-validation{margin-top:14px;padding-top:10px;border-top:1px solid #dfe5f0}
+    @media(max-width:700px){.result-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+  
+    .label-scores{margin-top:18px}
+    .label-scores ul{list-style:none;padding:0;margin:8px 0}
+    .label-score{display:grid;grid-template-columns:minmax(4rem,1fr) minmax(3rem,3fr) 4.5rem;align-items:center;gap:10px;padding:5px 0;font-size:.85rem}
+    .label-score meter{width:100%;height:12px;accent-color:#465cc4}
+    .label-score strong{text-align:right;font-variant-numeric:tabular-nums}
+  </style>
 </head>
 <body>
   <main class="shell">
@@ -56,9 +72,32 @@
           <span id="version" class="muted"></span>
           <span id="ood" class="pill"></span>
         </div>
+        <div class="result-grid">
+          <div>
         <h2 class="section-title">Nhãn chủ đề</h2><div id="labels" class="list"></div>
         <h2 class="section-title">Nhóm cha</h2><div id="parents" class="list"></div>
         <h2 class="section-title">Hàng đợi xử lý</h2><div id="queues" class="list"></div>
+        <section class="label-scores" id="label-scores" hidden aria-labelledby="label-scores-title">
+          <h2 id="label-scores-title" class="section-title">Điểm dự đoán theo nhãn</h2>
+          <ul id="label-score-list"></ul>
+          <p class="muted">Điểm của từng nhãn đã chọn trên câu vừa nhập.</p>
+        </section>
+          </div>
+          <aside class="metrics-panel" aria-labelledby="metrics-title">
+            <h2 id="metrics-title">So sánh mô hình</h2>
+            <p id="metrics-test">Reuters · Tập test chính thức · 3.019 bản tin</p>
+            <table class="metrics-table" aria-describedby="metrics-test">
+              <thead><tr><th scope="col">Chỉ số</th><th scope="col">Baseline v3</th><th scope="col">BERT-tiny v2</th></tr></thead>
+              <tbody><tr><th scope="row">Micro-F1</th><td>84,47%</td><td>86,43%</td></tr><tr><th scope="row">Macro-F1</th><td>36,32%</td><td>50,37%</td></tr></tbody>
+            </table>
+            <p>Micro-F1 gộp các quyết định về nhãn. Macro-F1 tính đều cho từng nhãn.</p>
+            <p>Các điểm F1 được tính trên cả tập đánh giá.</p>
+            <div class="metrics-validation" id="candidate-metrics" hidden>
+              <strong>Baseline huấn luyện lại</strong>
+              <p>Validation · 1.554 bản tin<br>Micro-F1 <strong>83,06%</strong> · Macro-F1 <strong>33,67%</strong></p>
+            </div>
+          </aside>
+        </div>
         <section id="feedback" class="feedback" hidden>
           <h2 class="section-title">Gửi kết quả duyệt</h2>
           <p class="muted">Phản hồi được lưu để xem xét và huấn luyện offline; hệ thống không tự đổi model.</p>
@@ -83,15 +122,41 @@
       if (!values || !values.length) { const empty = document.createElement('span'); empty.className='empty'; empty.textContent='Không có'; target.append(empty); return; }
       for (const value of values) { const item=document.createElement('span'); item.className='pill'; item.textContent=value; target.append(item); }
     }
+    function showLabelScores(labels, rawScores) {
+      const list = $('label-score-list');
+      list.replaceChildren();
+      const scores = (labels || []).map(label => [label, rawScores?.[label]])
+        .filter(([, score]) => typeof score === 'number' && Number.isFinite(score) && score >= 0 && score <= 1)
+        .sort((a, b) => b[1] - a[1]);
+      $('label-scores').hidden = scores.length === 0;
+      const format = new Intl.NumberFormat('vi-VN', {style:'percent', maximumFractionDigits:2, minimumFractionDigits:1});
+      for (const [label, score] of scores) {
+        const row = document.createElement('li');
+        row.className = 'label-score';
+        const name = document.createElement('span');
+        name.textContent = label;
+        const bar = document.createElement('meter');
+        bar.min = 0;
+        bar.max = 1;
+        bar.value = score;
+        bar.setAttribute('aria-hidden', 'true');
+        const value = document.createElement('strong');
+        value.textContent = format.format(score);
+        row.append(name, bar, value);
+        list.append(row);
+      }
+    }
     function displayResult(data) {
       $('result').hidden=false;
       const decision=$('decision'); decision.className='status';
       const statusLabels={routed:'Đã định tuyến tự động',review_ood:'Cần người duyệt · nghi ngoài miền',review_low_confidence:'Cần người duyệt · chưa đủ tin cậy'};
       decision.textContent=statusLabels[data.status] || data.status;
       decision.classList.add(data.status==='routed'?'routed':'review');
+      $('candidate-metrics').hidden=data.model_version!=='baseline-feedback-20261203-154523';
       $('version').textContent=`Model: ${data.model_version || 'không rõ'}`;
       $('ood').textContent=`Điểm OOD: ${Number(data.ood_score || 0).toFixed(3)}`;
       chips('labels',data.labels); chips('parents',data.parents); chips('queues',data.queues);
+      showLabelScores(data.labels, data.raw_scores);
       $('review-labels').value=(data.labels || []).join(', ');
       $('feedback').hidden=false; $('feedback-message').textContent='';
       $('message').textContent='';
