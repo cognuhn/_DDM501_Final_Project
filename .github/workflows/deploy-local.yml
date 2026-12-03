@@ -1,0 +1,21 @@
+name: Manual local-host deployment
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  deploy:
+    environment: local-demo
+    runs-on: [self-hosted, reuters-demo]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mount evaluated artifacts on explicitly configured local host
+        env:
+          ARTIFACT_SOURCE: ${{ vars.ARTIFACT_SOURCE }}
+        run: |
+          test -d "$ARTIFACT_SOURCE/baseline-v1"
+          ln -s "$ARTIFACT_SOURCE" artifacts
+      - name: Build and run local services
+        env:
+          GRAFANA_ADMIN_PASSWORD: ${{ secrets.GRAFANA_ADMIN_PASSWORD }}
+        run: docker compose up --build -d
+      - name: Check model readiness
+        run: curl --fail --retry 20 --retry-delay 3 --retry-all-errors http://127.0.0.1:8000/ready

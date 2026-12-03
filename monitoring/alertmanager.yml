@@ -1,0 +1,7 @@
+route:
+  receiver: local-ui-only
+  group_by: [alertname]
+  group_wait: 30s
+receivers:
+  - name: local-ui-only
+# Demo alerts are visible in Alertmanager; no external notifications are sent.

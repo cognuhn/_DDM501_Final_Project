@@ -1,0 +1,18 @@
+groups:
+  - name: reuters-demo
+    rules:
+      - alert: ReutersAPIUnavailable
+        expr: up{job="reuters-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Reuters API cannot be scraped"}
+      - alert: ReutersHighReviewRate
+        expr: sum(rate(reuters_predictions_total{status=~"review_.*"}[5m])) / clamp_min(sum(rate(reuters_predictions_total[5m])), 0.001) > 0.3
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Manual review share exceeds 30 percent"}
+      - alert: ReutersSlowInference
+        expr: histogram_quantile(0.95, sum(rate(reuters_inference_seconds_bucket[5m])) by (le)) > 1
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "In-process p95 inference exceeds one second"}
