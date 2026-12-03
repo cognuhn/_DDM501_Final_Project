@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Document Classification System</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f5f7fb;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0}.shell{max-width:980px;margin:0 auto;padding:44px 22px 72px}
+    .eyebrow{color:#5268c8;font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    h1{margin:10px 0 8px;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.045em;line-height:1.05}
+    .intro{max-width:690px;color:#637087;line-height:1.65;margin:0 0 26px}
+    .card{background:#fff;border:1px solid #e5e9f2;border-radius:18px;padding:24px;box-shadow:0 12px 36px #2432520a}
+    label{display:block;font-weight:700;margin:0 0 9px}.field{margin:0 0 18px}
+    textarea,input,select{width:100%;border:1px solid #d8deeb;border-radius:10px;padding:12px 13px;font:inherit;color:inherit;background:#fff}
+    textarea{min-height:190px;resize:vertical;line-height:1.55}input:focus,textarea:focus,select:focus{outline:3px solid #5268c828;border-color:#5268c8}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.muted{color:#778299;font-size:.9rem}
+    button{border:0;border-radius:10px;background:#465cc4;color:white;font:inherit;font-weight:750;padding:12px 18px;cursor:pointer}
+    button:hover{background:#3448a7}button:disabled{opacity:.55;cursor:wait}.secondary{background:#edf0fb;color:#3448a7}.secondary:hover{background:#dfe5fa}
+    .result{margin-top:20px}.result[hidden],.feedback[hidden]{display:none}.status{font-weight:800}.routed{color:#16805c}.review{color:#b36c12}.rejected{color:#bc4656}
+    .summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid #edf0f5;padding-bottom:16px;margin-bottom:18px}
+    .pill{display:inline-flex;border-radius:999px;padding:6px 10px;background:#eef1fc;color:#3448a7;font-size:.88rem;font-weight:700}
+    .section-title{font-size:1.05rem;margin:18px 0 10px}.list{display:flex;flex-wrap:wrap;gap:8px}.empty{color:#7c879a;font-size:.92rem}
+    .feedback{margin-top:22px;padding-top:20px;border-top:1px solid #edf0f5}.message{min-height:1.4em;margin:12px 0 0;color:#526078}
+    .note{margin:18px 2px 0;color:#7c879a;font-size:.85rem;line-height:1.5}
+    @media(max-width:640px){.shell{padding:28px 14px 50px}.card{padding:18px}.row{grid-template-columns:1fr;gap:0}}
+  .page-nav{display:flex;justify-content:flex-end;margin-top:24px}.nav-btn{display:inline-flex;gap:12px;text-decoration:none;font-weight:700;color:#3448a7;background:#edf0fb;border:1px solid #d8deef;border-radius:10px;padding:12px 18px}.nav-btn:hover{background:#dfe5fa}</style>
+</head>
+<body>
+  <main class="shell">
+    <div class="eyebrow">MVP · Reuters · Multi-label</div>
+    <h1>Document Classification System</h1>
+    <p class="intro">Dán nội dung tài liệu để xem các chủ đề dự đoán, nhóm cha và hàng đợi xử lý. Tài liệu ít chắc chắn hoặc có dấu hiệu ngoài miền sẽ được chuyển sang bước duyệt.</p>
+    <section class="card" aria-label="Phân loại tài liệu">
+      <form id="classify-form">
+        <div class="field">
+          <label for="document-text">Nội dung tài liệu</label>
+          <textarea id="document-text" maxlength="100000" required placeholder="Dán nội dung tiếng Anh vào đây…"></textarea>
+          <div class="muted"><span id="char-count">0</span>/100.000 ký tự</div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="document-id">Mã tài liệu <span class="muted">(không bắt buộc)</span></label>
+            <input id="document-id" maxlength="256" placeholder="Ví dụ: DOC-2026-001">
+          </div>
+          <div class="field" style="display:flex;align-items:end">
+            <button id="classify-button" type="submit">Phân loại và định tuyến</button>
+          </div>
+        </div>
+      </form>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <section id="result" class="result" hidden aria-live="polite">
+        <div class="summary">
+          <span id="decision" class="status"></span>
+          <span id="version" class="muted"></span>
+          <span id="ood" class="pill"></span>
+        </div>
+        <h2 class="section-title">Nhãn chủ đề</h2><div id="labels" class="list"></div>
+        <h2 class="section-title">Nhóm cha</h2><div id="parents" class="list"></div>
+        <h2 class="section-title">Hàng đợi xử lý</h2><div id="queues" class="list"></div>
+        <section id="feedback" class="feedback" hidden>
+          <h2 class="section-title">Gửi kết quả duyệt</h2>
+          <p class="muted">Phản hồi được lưu để xem xét và huấn luyện offline; hệ thống không tự đổi model.</p>
+          <div class="row">
+            <div class="field"><label for="review-decision">Kết luận</label><select id="review-decision"><option value="confirmed">Đã xác nhận nhãn</option><option value="rejected_ood">Từ chối: ngoài miền</option></select></div>
+            <div class="field"><label for="reviewer">Người duyệt</label><input id="reviewer" maxlength="256" placeholder="Tên hoặc mã người duyệt"></div>
+          </div>
+          <div class="field" id="review-labels-field"><label for="review-labels">Nhãn đã duyệt <span class="muted">(cách nhau bằng dấu phẩy)</span></label><input id="review-labels" maxlength="6000" placeholder="crude, trade"></div>
+          <button id="feedback-button" class="secondary" type="button">Lưu phản hồi</button>
+          <div id="feedback-message" class="message" role="status" aria-live="polite"></div>
+        </section>
+      </section>
+    </section>
+    <p class="note">Bản demo học thuật chạy local trên Reuters tiếng Anh. Kết quả không đại diện cho email doanh nghiệp hay tài liệu tiếng Việt.</p>
+  <nav class="page-nav"><a class="nav-btn" href="/feedback">Phản hồi đã lưu →</a></nav></main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let lastDocument = null;
+    $('document-text').addEventListener('input', (event) => $('char-count').textContent = event.target.value.length.toLocaleString('vi-VN'));
+    function chips(id, values) {
+      const target = $(id); target.replaceChildren();
+      if (!values || !values.length) { const empty = document.createElement('span'); empty.className='empty'; empty.textContent='Không có'; target.append(empty); return; }
+      for (const value of values) { const item=document.createElement('span'); item.className='pill'; item.textContent=value; target.append(item); }
+    }
+    function displayResult(data) {
+      $('result').hidden=false;
+      const decision=$('decision'); decision.className='status';
+      const statusLabels={routed:'Đã định tuyến tự động',review_ood:'Cần người duyệt · nghi ngoài miền',review_low_confidence:'Cần người duyệt · chưa đủ tin cậy'};
+      decision.textContent=statusLabels[data.status] || data.status;
+      decision.classList.add(data.status==='routed'?'routed':'review');
+      $('version').textContent=`Model: ${data.model_version || 'không rõ'}`;
+      $('ood').textContent=`Điểm OOD: ${Number(data.ood_score || 0).toFixed(3)}`;
+      chips('labels',data.labels); chips('parents',data.parents); chips('queues',data.queues);
+      $('review-labels').value=(data.labels || []).join(', ');
+      $('feedback').hidden=false; $('feedback-message').textContent='';
+      $('message').textContent='';
+    }
+    $('classify-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const text=$('document-text').value.trim();
+      if(!text){$('message').textContent='Vui lòng nhập nội dung tài liệu.';return;}
+      lastDocument={text,document_id:$('document-id').value.trim() || null};
+      const button=$('classify-button'); button.disabled=true; button.textContent='Đang phân loại…'; $('message').textContent='';
+      try {
+        const response=await fetch('/v1/classify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lastDocument)});
+        const data=await response.json();
+        if(!response.ok) throw new Error(data.detail || `Yêu cầu thất bại (${response.status})`);
+        displayResult(data);
+      } catch(error) { $('message').textContent=`Không thể phân loại: ${error.message}`; $('result').hidden=true; }
+      finally { button.disabled=false; button.textContent='Phân loại và định tuyến'; }
+    });
+    $('review-decision').addEventListener('change', (event) => $('review-labels-field').hidden=event.target.value==='rejected_ood');
+    $('feedback-button').addEventListener('click', async () => {
+      if(!lastDocument){$('feedback-message').textContent='Hãy phân loại tài liệu trước.';return;}
+      const decision=$('review-decision').value;
+      const labels=decision==='confirmed' ? $('review-labels').value.split(',').map(x=>x.trim()).filter(Boolean) : [];
+      const reviewer=$('reviewer').value.trim();
+      if(!reviewer){$('feedback-message').textContent='Vui lòng nhập người duyệt.';return;}
+      const button=$('feedback-button'); button.disabled=true; $('feedback-message').textContent='';
+      try {
+        const response=await fetch('/v1/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...lastDocument,decision,labels,reviewer})});
+        const data=await response.json();
+        if(!response.ok) throw new Error(data.detail || `Yêu cầu thất bại (${response.status})`);
+        $('feedback-message').textContent=`Đã lưu phản hồi #${data.feedback_id}; chờ đánh giá offline.`;
+      } catch(error) { $('feedback-message').textContent=`Không thể lưu: ${error.message}`; }
+      finally { button.disabled=false; }
+    });
+  </script>
+</body>
+</html>

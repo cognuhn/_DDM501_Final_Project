@@ -1,0 +1,4 @@
+volumes:
+  api-data:
+    external: true
+    name: topic9-reuters_api-data
