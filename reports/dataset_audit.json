@@ -1,0 +1,609 @@
+{
+  "source_url": "https://www.kaggle.com/datasets/nltkdata/reuters",
+  "archive_sha256": "11d8d92fb38968f59e29425b7acfb1bd3bd492bae2a87eb6476a591ea994eb19",
+  "archive_size_bytes": 13402176,
+  "selected_corpus_root": "reuters/reuters/",
+  "corpus_roots": [
+    "reuters/reuters/",
+    "reuters/reuters/reuters/"
+  ],
+  "text_encoding": "ISO-8859-2, matching the official NLTK Reuters reader",
+  "category_file_hashes": {
+    "reuters/reuters/": "57402b68058658f2b1fc9c0f932badcadba8751bd2688cd63f110fdb33c88f79",
+    "reuters/reuters/reuters/": "57402b68058658f2b1fc9c0f932badcadba8751bd2688cd63f110fdb33c88f79"
+  },
+  "corpus_copies_identical": {
+    "reuters/reuters/": true,
+    "reuters/reuters/reuters/": true
+  },
+  "duplicate_label_rows_normalized_as_sets": [
+    {
+      "file_id": "test/19918",
+      "original_labels": [
+        "trade",
+        "trade"
+      ]
+    },
+    {
+      "file_id": "training/5467",
+      "original_labels": [
+        "corn",
+        "barley",
+        "sorghum",
+        "cotton",
+        "corn",
+        "wheat",
+        "grain"
+      ]
+    }
+  ],
+  "total_documents": 10788,
+  "total_labels": 90,
+  "splits": [
+    {
+      "split": "training",
+      "documents": 7769,
+      "labels": 90,
+      "label_assignments": 9584,
+      "multilabel_documents": 1192,
+      "multilabel_fraction": 0.15343029990989832,
+      "mean_labels_per_document": 1.2336208006178402,
+      "label_cardinality_histogram": {
+        "1": 6577,
+        "2": 865,
+        "3": 192,
+        "4": 59,
+        "5": 37,
+        "6": 22,
+        "7": 5,
+        "8": 5,
+        "9": 3,
+        "10": 2,
+        "11": 1,
+        "15": 1
+      },
+      "mean_word_count_regex": 138.87025357188827,
+      "median_word_count_regex": 93,
+      "p95_word_count_regex": 446,
+      "empty_documents": 0
+    },
+    {
+      "split": "test",
+      "documents": 3019,
+      "labels": 90,
+      "label_assignments": 3744,
+      "multilabel_documents": 436,
+      "multilabel_fraction": 0.14441868168267638,
+      "mean_labels_per_document": 1.2401457436237164,
+      "label_cardinality_histogram": {
+        "1": 2583,
+        "2": 308,
+        "3": 63,
+        "4": 32,
+        "5": 15,
+        "6": 5,
+        "7": 4,
+        "8": 2,
+        "9": 2,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "14": 2
+      },
+      "mean_word_count_regex": 131.82312023848957,
+      "median_word_count_regex": 88,
+      "p95_word_count_regex": 410,
+      "empty_documents": 0
+    }
+  ],
+  "label_frequency": [
+    {
+      "label": "acq",
+      "training": 1650,
+      "test": 719
+    },
+    {
+      "label": "alum",
+      "training": 35,
+      "test": 23
+    },
+    {
+      "label": "barley",
+      "training": 37,
+      "test": 14
+    },
+    {
+      "label": "bop",
+      "training": 75,
+      "test": 30
+    },
+    {
+      "label": "carcass",
+      "training": 50,
+      "test": 18
+    },
+    {
+      "label": "castor-oil",
+      "training": 1,
+      "test": 1
+    },
+    {
+      "label": "cocoa",
+      "training": 55,
+      "test": 18
+    },
+    {
+      "label": "coconut",
+      "training": 4,
+      "test": 2
+    },
+    {
+      "label": "coconut-oil",
+      "training": 4,
+      "test": 3
+    },
+    {
+      "label": "coffee",
+      "training": 111,
+      "test": 28
+    },
+    {
+      "label": "copper",
+      "training": 47,
+      "test": 18
+    },
+    {
+      "label": "copra-cake",
+      "training": 2,
+      "test": 1
+    },
+    {
+      "label": "corn",
+      "training": 181,
+      "test": 56
+    },
+    {
+      "label": "cotton",
+      "training": 39,
+      "test": 20
+    },
+    {
+      "label": "cotton-oil",
+      "training": 1,
+      "test": 2
+    },
+    {
+      "label": "cpi",
+      "training": 69,
+      "test": 28
+    },
+    {
+      "label": "cpu",
+      "training": 3,
+      "test": 1
+    },
+    {
+      "label": "crude",
+      "training": 389,
+      "test": 189
+    },
+    {
+      "label": "dfl",
+      "training": 2,
+      "test": 1
+    },
+    {
+      "label": "dlr",
+      "training": 131,
+      "test": 44
+    },
+    {
+      "label": "dmk",
+      "training": 10,
+      "test": 4
+    },
+    {
+      "label": "earn",
+      "training": 2877,
+      "test": 1087
+    },
+    {
+      "label": "fuel",
+      "training": 13,
+      "test": 10
+    },
+    {
+      "label": "gas",
+      "training": 37,
+      "test": 17
+    },
+    {
+      "label": "gnp",
+      "training": 101,
+      "test": 35
+    },
+    {
+      "label": "gold",
+      "training": 94,
+      "test": 30
+    },
+    {
+      "label": "grain",
+      "training": 433,
+      "test": 149
+    },
+    {
+      "label": "groundnut",
+      "training": 5,
+      "test": 4
+    },
+    {
+      "label": "groundnut-oil",
+      "training": 1,
+      "test": 1
+    },
+    {
+      "label": "heat",
+      "training": 14,
+      "test": 5
+    },
+    {
+      "label": "hog",
+      "training": 16,
+      "test": 6
+    },
+    {
+      "label": "housing",
+      "training": 16,
+      "test": 4
+    },
+    {
+      "label": "income",
+      "training": 9,
+      "test": 7
+    },
+    {
+      "label": "instal-debt",
+      "training": 5,
+      "test": 1
+    },
+    {
+      "label": "interest",
+      "training": 347,
+      "test": 131
+    },
+    {
+      "label": "ipi",
+      "training": 41,
+      "test": 12
+    },
+    {
+      "label": "iron-steel",
+      "training": 40,
+      "test": 14
+    },
+    {
+      "label": "jet",
+      "training": 4,
+      "test": 1
+    },
+    {
+      "label": "jobs",
+      "training": 46,
+      "test": 21
+    },
+    {
+      "label": "l-cattle",
+      "training": 6,
+      "test": 2
+    },
+    {
+      "label": "lead",
+      "training": 15,
+      "test": 14
+    },
+    {
+      "label": "lei",
+      "training": 12,
+      "test": 3
+    },
+    {
+      "label": "lin-oil",
+      "training": 1,
+      "test": 1
+    },
+    {
+      "label": "livestock",
+      "training": 75,
+      "test": 24
+    },
+    {
+      "label": "lumber",
+      "training": 10,
+      "test": 6
+    },
+    {
+      "label": "meal-feed",
+      "training": 30,
+      "test": 19
+    },
+    {
+      "label": "money-fx",
+      "training": 538,
+      "test": 179
+    },
+    {
+      "label": "money-supply",
+      "training": 140,
+      "test": 34
+    },
+    {
+      "label": "naphtha",
+      "training": 2,
+      "test": 4
+    },
+    {
+      "label": "nat-gas",
+      "training": 75,
+      "test": 30
+    },
+    {
+      "label": "nickel",
+      "training": 8,
+      "test": 1
+    },
+    {
+      "label": "nkr",
+      "training": 1,
+      "test": 2
+    },
+    {
+      "label": "nzdlr",
+      "training": 2,
+      "test": 2
+    },
+    {
+      "label": "oat",
+      "training": 8,
+      "test": 6
+    },
+    {
+      "label": "oilseed",
+      "training": 124,
+      "test": 47
+    },
+    {
+      "label": "orange",
+      "training": 16,
+      "test": 11
+    },
+    {
+      "label": "palladium",
+      "training": 2,
+      "test": 1
+    },
+    {
+      "label": "palm-oil",
+      "training": 30,
+      "test": 10
+    },
+    {
+      "label": "palmkernel",
+      "training": 2,
+      "test": 1
+    },
+    {
+      "label": "pet-chem",
+      "training": 20,
+      "test": 12
+    },
+    {
+      "label": "platinum",
+      "training": 5,
+      "test": 7
+    },
+    {
+      "label": "potato",
+      "training": 3,
+      "test": 3
+    },
+    {
+      "label": "propane",
+      "training": 3,
+      "test": 3
+    },
+    {
+      "label": "rand",
+      "training": 2,
+      "test": 1
+    },
+    {
+      "label": "rape-oil",
+      "training": 5,
+      "test": 3
+    },
+    {
+      "label": "rapeseed",
+      "training": 18,
+      "test": 9
+    },
+    {
+      "label": "reserves",
+      "training": 55,
+      "test": 18
+    },
+    {
+      "label": "retail",
+      "training": 23,
+      "test": 2
+    },
+    {
+      "label": "rice",
+      "training": 35,
+      "test": 24
+    },
+    {
+      "label": "rubber",
+      "training": 37,
+      "test": 12
+    },
+    {
+      "label": "rye",
+      "training": 1,
+      "test": 1
+    },
+    {
+      "label": "ship",
+      "training": 197,
+      "test": 89
+    },
+    {
+      "label": "silver",
+      "training": 21,
+      "test": 8
+    },
+    {
+      "label": "sorghum",
+      "training": 24,
+      "test": 10
+    },
+    {
+      "label": "soy-meal",
+      "training": 13,
+      "test": 13
+    },
+    {
+      "label": "soy-oil",
+      "training": 14,
+      "test": 11
+    },
+    {
+      "label": "soybean",
+      "training": 78,
+      "test": 33
+    },
+    {
+      "label": "strategic-metal",
+      "training": 16,
+      "test": 11
+    },
+    {
+      "label": "sugar",
+      "training": 126,
+      "test": 36
+    },
+    {
+      "label": "sun-meal",
+      "training": 1,
+      "test": 1
+    },
+    {
+      "label": "sun-oil",
+      "training": 5,
+      "test": 2
+    },
+    {
+      "label": "sunseed",
+      "training": 11,
+      "test": 5
+    },
+    {
+      "label": "tea",
+      "training": 9,
+      "test": 4
+    },
+    {
+      "label": "tin",
+      "training": 18,
+      "test": 12
+    },
+    {
+      "label": "trade",
+      "training": 368,
+      "test": 117
+    },
+    {
+      "label": "veg-oil",
+      "training": 87,
+      "test": 37
+    },
+    {
+      "label": "wheat",
+      "training": 212,
+      "test": 71
+    },
+    {
+      "label": "wpi",
+      "training": 19,
+      "test": 10
+    },
+    {
+      "label": "yen",
+      "training": 45,
+      "test": 14
+    },
+    {
+      "label": "zinc",
+      "training": 21,
+      "test": 13
+    }
+  ],
+  "labels_with_under_10_training_examples": 30,
+  "labels_with_under_20_training_examples": 46,
+  "duplicate_audit": {
+    "exact": {
+      "unique_texts": 10657,
+      "duplicate_groups": 114,
+      "excess_documents": 131,
+      "cross_split_groups": 3,
+      "training_documents_in_cross_split_groups": 3,
+      "test_documents_in_cross_split_groups": 3,
+      "sample_cross_split_groups": [
+        [
+          "test/14913",
+          "training/14779"
+        ],
+        [
+          "test/14931",
+          "training/14770"
+        ],
+        [
+          "test/19689",
+          "training/14150"
+        ]
+      ],
+      "conflicting_label_groups": 30
+    },
+    "whitespace_lower": {
+      "unique_texts": 10651,
+      "duplicate_groups": 120,
+      "excess_documents": 137,
+      "cross_split_groups": 6,
+      "training_documents_in_cross_split_groups": 6,
+      "test_documents_in_cross_split_groups": 6,
+      "sample_cross_split_groups": [
+        [
+          "test/14913",
+          "training/14779"
+        ],
+        [
+          "test/14931",
+          "training/14770"
+        ],
+        [
+          "test/16624",
+          "training/6236"
+        ],
+        [
+          "test/18011",
+          "training/12495"
+        ],
+        [
+          "test/18750",
+          "training/4293"
+        ]
+      ],
+      "conflicting_label_groups": 32
+    }
+  }
+}

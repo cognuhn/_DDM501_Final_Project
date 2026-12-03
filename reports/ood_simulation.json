@@ -1,0 +1,82 @@
+{
+  "protocol": "held-out-topic simulation; no official final-test use",
+  "score": "1 - maximum cosine similarity to train-only TF-IDF class centroids (heuristic)",
+  "proxy_topics": [
+    "cocoa",
+    "coffee"
+  ],
+  "unseen_topics": [
+    "rubber",
+    "ship"
+  ],
+  "threshold": 0.8312957286371385,
+  "id_false_rejection_budget": 0.05,
+  "counts": {
+    "known": 7384,
+    "proxy": 137,
+    "unseen": 137,
+    "mixed": 107,
+    "conflict": 4,
+    "known_fit": 5169,
+    "id_calibration": 1107,
+    "id_test": 1108,
+    "unseen_test": 137
+  },
+  "partition_group_counts": {
+    "known": 7279,
+    "proxy": 137,
+    "unseen": 136,
+    "mixed": 105,
+    "conflict": 2
+  },
+  "known_heldout_normalized_overlap": 0,
+  "known_only_rows_quarantined": 0,
+  "known_labels_lost_to_group_quarantine": [],
+  "conflict_documents": [
+    {
+      "id": "training/13320",
+      "labels": [
+        "ship"
+      ]
+    },
+    {
+      "id": "training/13542",
+      "labels": [
+        "crude",
+        "ship"
+      ]
+    },
+    {
+      "id": "training/8109",
+      "labels": [
+        "ship"
+      ]
+    },
+    {
+      "id": "training/8188",
+      "labels": [
+        "crude",
+        "ship"
+      ]
+    }
+  ],
+  "proxy_development": {
+    "auroc": 0.826934108757146,
+    "aupr_ood_positive": 0.3040584187427565,
+    "fpr_at_tpr": 0.46070460704607047,
+    "specified_tpr": 0.95,
+    "id_rejection_rate": 0.04968383017163505,
+    "ood_recall_at_gate": 0.21897810218978103
+  },
+  "unseen_test": {
+    "auroc": 0.8853527102163429,
+    "aupr_ood_positive": 0.3831545188768587,
+    "fpr_at_tpr": 0.3510830324909747,
+    "specified_tpr": 0.95,
+    "id_rejection_rate": 0.04422382671480144,
+    "ood_recall_at_gate": 0.3357664233576642
+  },
+  "mixed_document_rejection_rate": 0.14018691588785046,
+  "conflicting_group_rejection_rate": 0.0,
+  "quarantine_note": "Groups spanning known/proxy/unseen/mixed roles are excluded from primary OOD evaluation; rows and labels retained separately. Duplicate rows within one partition are dependent observations."
+}

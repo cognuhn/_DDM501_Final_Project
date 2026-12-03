@@ -1,0 +1,7 @@
+{
+  "scenario": "one synthetic feedback example plus full retained fit corpus",
+  "not_real_user_feedback": true,
+  "gate_passed": false,
+  "activation_blocked": true,
+  "reason": "A passing gate bound to this candidate is required"
+}

@@ -1,0 +1,1199 @@
+{
+  "split": "test",
+  "version": "bert-tiny-v2",
+  "leaf": {
+    "micro_f1": 0.8643040021560436,
+    "macro_f1": 0.5037455200596297,
+    "samples_f1": 0.9000045080886031,
+    "hamming_loss": 0.0037061573000625667,
+    "exact_set_accuracy": 0.8290824776416031,
+    "per_label": {
+      "acq": {
+        "precision": 0.9585635359116023,
+        "recall": 0.9652294853963839,
+        "f1": 0.9618849618849619,
+        "support": 719
+      },
+      "alum": {
+        "precision": 1.0,
+        "recall": 0.7391304347826086,
+        "f1": 0.85,
+        "support": 23
+      },
+      "barley": {
+        "precision": 0.7857142857142857,
+        "recall": 0.7857142857142857,
+        "f1": 0.7857142857142857,
+        "support": 14
+      },
+      "bop": {
+        "precision": 0.7307692307692307,
+        "recall": 0.6333333333333333,
+        "f1": 0.6785714285714286,
+        "support": 30
+      },
+      "carcass": {
+        "precision": 0.6842105263157895,
+        "recall": 0.7222222222222222,
+        "f1": 0.7027027027027027,
+        "support": 18
+      },
+      "castor-oil": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "cocoa": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 18
+      },
+      "coconut": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 2
+      },
+      "coconut-oil": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      "coffee": {
+        "precision": 0.9629629629629629,
+        "recall": 0.9285714285714286,
+        "f1": 0.9454545454545454,
+        "support": 28
+      },
+      "copper": {
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "f1": 0.875,
+        "support": 18
+      },
+      "copra-cake": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "corn": {
+        "precision": 0.5975609756097561,
+        "recall": 0.875,
+        "f1": 0.7101449275362319,
+        "support": 56
+      },
+      "cotton": {
+        "precision": 0.8,
+        "recall": 0.6,
+        "f1": 0.6857142857142857,
+        "support": 20
+      },
+      "cotton-oil": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "cpi": {
+        "precision": 0.8333333333333334,
+        "recall": 0.5357142857142857,
+        "f1": 0.6521739130434783,
+        "support": 28
+      },
+      "cpu": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "crude": {
+        "precision": 0.8101851851851852,
+        "recall": 0.9259259259259259,
+        "f1": 0.8641975308641975,
+        "support": 189
+      },
+      "dfl": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "dlr": {
+        "precision": 0.7608695652173914,
+        "recall": 0.7954545454545454,
+        "f1": 0.7777777777777778,
+        "support": 44
+      },
+      "dmk": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4
+      },
+      "earn": {
+        "precision": 0.9762989972652689,
+        "recall": 0.985280588776449,
+        "f1": 0.9807692307692307,
+        "support": 1087
+      },
+      "fuel": {
+        "precision": 0.8571428571428571,
+        "recall": 0.6,
+        "f1": 0.7058823529411765,
+        "support": 10
+      },
+      "gas": {
+        "precision": 0.5882352941176471,
+        "recall": 0.5882352941176471,
+        "f1": 0.5882352941176471,
+        "support": 17
+      },
+      "gnp": {
+        "precision": 0.7567567567567568,
+        "recall": 0.8,
+        "f1": 0.7777777777777778,
+        "support": 35
+      },
+      "gold": {
+        "precision": 0.8666666666666667,
+        "recall": 0.8666666666666667,
+        "f1": 0.8666666666666667,
+        "support": 30
+      },
+      "grain": {
+        "precision": 0.9,
+        "recall": 0.9060402684563759,
+        "f1": 0.903010033444816,
+        "support": 149
+      },
+      "groundnut": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4
+      },
+      "groundnut-oil": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "heat": {
+        "precision": 0.3333333333333333,
+        "recall": 0.6,
+        "f1": 0.42857142857142855,
+        "support": 5
+      },
+      "hog": {
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "f1": 0.4444444444444444,
+        "support": 6
+      },
+      "housing": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "support": 4
+      },
+      "income": {
+        "precision": 1.0,
+        "recall": 0.42857142857142855,
+        "f1": 0.6,
+        "support": 7
+      },
+      "instal-debt": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "interest": {
+        "precision": 0.8,
+        "recall": 0.8244274809160306,
+        "f1": 0.8120300751879699,
+        "support": 131
+      },
+      "ipi": {
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1": 0.9166666666666666,
+        "support": 12
+      },
+      "iron-steel": {
+        "precision": 0.7647058823529411,
+        "recall": 0.9285714285714286,
+        "f1": 0.8387096774193549,
+        "support": 14
+      },
+      "jet": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "jobs": {
+        "precision": 0.9333333333333333,
+        "recall": 0.6666666666666666,
+        "f1": 0.7777777777777778,
+        "support": 21
+      },
+      "l-cattle": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "lead": {
+        "precision": 0.6666666666666666,
+        "recall": 0.42857142857142855,
+        "f1": 0.5217391304347826,
+        "support": 14
+      },
+      "lei": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "lin-oil": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "livestock": {
+        "precision": 0.65625,
+        "recall": 0.875,
+        "f1": 0.75,
+        "support": 24
+      },
+      "lumber": {
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857,
+        "support": 6
+      },
+      "meal-feed": {
+        "precision": 0.3,
+        "recall": 0.15789473684210525,
+        "f1": 0.20689655172413793,
+        "support": 19
+      },
+      "money-fx": {
+        "precision": 0.7810945273631841,
+        "recall": 0.8770949720670391,
+        "f1": 0.8263157894736842,
+        "support": 179
+      },
+      "money-supply": {
+        "precision": 0.7631578947368421,
+        "recall": 0.8529411764705882,
+        "f1": 0.8055555555555556,
+        "support": 34
+      },
+      "naphtha": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4
+      },
+      "nat-gas": {
+        "precision": 0.6818181818181818,
+        "recall": 0.5,
+        "f1": 0.5769230769230769,
+        "support": 30
+      },
+      "nickel": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "nkr": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "nzdlr": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "oat": {
+        "precision": 0.2857142857142857,
+        "recall": 0.3333333333333333,
+        "f1": 0.3076923076923077,
+        "support": 6
+      },
+      "oilseed": {
+        "precision": 0.5918367346938775,
+        "recall": 0.6170212765957447,
+        "f1": 0.6041666666666666,
+        "support": 47
+      },
+      "orange": {
+        "precision": 1.0,
+        "recall": 0.8181818181818182,
+        "f1": 0.9,
+        "support": 11
+      },
+      "palladium": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "palm-oil": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235294117647058,
+        "support": 10
+      },
+      "palmkernel": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "pet-chem": {
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857,
+        "support": 12
+      },
+      "platinum": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 7
+      },
+      "potato": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "propane": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 3
+      },
+      "rand": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "rape-oil": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "rapeseed": {
+        "precision": 0.5,
+        "recall": 0.4444444444444444,
+        "f1": 0.47058823529411764,
+        "support": 9
+      },
+      "reserves": {
+        "precision": 1.0,
+        "recall": 0.6111111111111112,
+        "f1": 0.7586206896551724,
+        "support": 18
+      },
+      "retail": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 2
+      },
+      "rice": {
+        "precision": 0.9375,
+        "recall": 0.625,
+        "f1": 0.75,
+        "support": 24
+      },
+      "rubber": {
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1": 0.8181818181818182,
+        "support": 12
+      },
+      "rye": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "ship": {
+        "precision": 0.8048780487804879,
+        "recall": 0.7415730337078652,
+        "f1": 0.7719298245614035,
+        "support": 89
+      },
+      "silver": {
+        "precision": 1.0,
+        "recall": 0.375,
+        "f1": 0.5454545454545454,
+        "support": 8
+      },
+      "sorghum": {
+        "precision": 0.5454545454545454,
+        "recall": 0.6,
+        "f1": 0.5714285714285714,
+        "support": 10
+      },
+      "soy-meal": {
+        "precision": 0.375,
+        "recall": 0.23076923076923078,
+        "f1": 0.2857142857142857,
+        "support": 13
+      },
+      "soy-oil": {
+        "precision": 0.16666666666666666,
+        "recall": 0.09090909090909091,
+        "f1": 0.11764705882352941,
+        "support": 11
+      },
+      "soybean": {
+        "precision": 0.59375,
+        "recall": 0.5757575757575758,
+        "f1": 0.5846153846153846,
+        "support": 33
+      },
+      "strategic-metal": {
+        "precision": 1.0,
+        "recall": 0.09090909090909091,
+        "f1": 0.16666666666666666,
+        "support": 11
+      },
+      "sugar": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "support": 36
+      },
+      "sun-meal": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "sun-oil": {
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1": 0.2857142857142857,
+        "support": 2
+      },
+      "sunseed": {
+        "precision": 0.375,
+        "recall": 0.6,
+        "f1": 0.46153846153846156,
+        "support": 5
+      },
+      "tea": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 4
+      },
+      "tin": {
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "support": 12
+      },
+      "trade": {
+        "precision": 0.8333333333333334,
+        "recall": 0.7692307692307693,
+        "f1": 0.8,
+        "support": 117
+      },
+      "veg-oil": {
+        "precision": 0.8148148148148148,
+        "recall": 0.5945945945945946,
+        "f1": 0.6875,
+        "support": 37
+      },
+      "wheat": {
+        "precision": 0.6470588235294118,
+        "recall": 0.9295774647887324,
+        "f1": 0.7630057803468208,
+        "support": 71
+      },
+      "wpi": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "support": 10
+      },
+      "yen": {
+        "precision": 0.6428571428571429,
+        "recall": 0.6428571428571429,
+        "f1": 0.6428571428571429,
+        "support": 14
+      },
+      "zinc": {
+        "precision": 0.9166666666666666,
+        "recall": 0.8461538461538461,
+        "f1": 0.88,
+        "support": 13
+      }
+    },
+    "frequency_slices": {
+      "rare": {
+        "label_count": 52,
+        "macro_f1": 0.2993417932409725
+      },
+      "medium": {
+        "label_count": 27,
+        "macro_f1": 0.76194369804486
+      },
+      "frequent": {
+        "label_count": 11,
+        "macro_f1": 0.8362585190568066
+      }
+    }
+  },
+  "parent": {
+    "micro_f1": 0.9526570048309179,
+    "macro_f1": 0.7797885039256212,
+    "samples_f1": 0.9521585513967097,
+    "hamming_loss": 0.01391189135475323,
+    "exact_set_accuracy": 0.9271281881417688,
+    "per_label": {
+      "corporate": {
+        "precision": 0.9796255506607929,
+        "recall": 0.9866888519134775,
+        "f1": 0.9831445150594087,
+        "support": 1803
+      },
+      "energy": {
+        "precision": 0.9251101321585903,
+        "recall": 0.8823529411764706,
+        "f1": 0.9032258064516129,
+        "support": 238
+      },
+      "agriculture": {
+        "precision": 0.9778481012658228,
+        "recall": 0.9169139465875371,
+        "f1": 0.9464012251148545,
+        "support": 337
+      },
+      "metals": {
+        "precision": 0.9702970297029703,
+        "recall": 0.8032786885245902,
+        "f1": 0.8789237668161435,
+        "support": 122
+      },
+      "economy_finance": {
+        "precision": 0.9641148325358851,
+        "recall": 0.9243119266055045,
+        "f1": 0.9437939110070258,
+        "support": 436
+      },
+      "trade_transport": {
+        "precision": 0.8368421052631579,
+        "recall": 0.7718446601941747,
+        "f1": 0.803030303030303,
+        "support": 206
+      },
+      "other_business": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "frequency_slices": {
+      "rare": {
+        "label_count": 1,
+        "macro_f1": 0.0
+      },
+      "medium": {
+        "label_count": 0,
+        "macro_f1": null
+      },
+      "frequent": {
+        "label_count": 6,
+        "macro_f1": 0.9097532545798913
+      }
+    }
+  },
+  "decontaminated_sensitivity": {
+    "excluded": 6,
+    "remaining": 3013,
+    "leaf": {
+      "micro_f1": 0.8640173019735063,
+      "macro_f1": 0.5037509088263611,
+      "samples_f1": 0.899871759017422,
+      "hamming_loss": 0.0037098499096507725,
+      "exact_set_accuracy": 0.8290740126120146,
+      "per_label": {
+        "acq": {
+          "precision": 0.9585635359116023,
+          "recall": 0.9652294853963839,
+          "f1": 0.9618849618849619,
+          "support": 719
+        },
+        "alum": {
+          "precision": 1.0,
+          "recall": 0.7391304347826086,
+          "f1": 0.85,
+          "support": 23
+        },
+        "barley": {
+          "precision": 0.7857142857142857,
+          "recall": 0.7857142857142857,
+          "f1": 0.7857142857142857,
+          "support": 14
+        },
+        "bop": {
+          "precision": 0.7307692307692307,
+          "recall": 0.6333333333333333,
+          "f1": 0.6785714285714286,
+          "support": 30
+        },
+        "carcass": {
+          "precision": 0.6842105263157895,
+          "recall": 0.7222222222222222,
+          "f1": 0.7027027027027027,
+          "support": 18
+        },
+        "castor-oil": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "cocoa": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 18
+        },
+        "coconut": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "coconut-oil": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "coffee": {
+          "precision": 0.9629629629629629,
+          "recall": 0.9285714285714286,
+          "f1": 0.9454545454545454,
+          "support": 28
+        },
+        "copper": {
+          "precision": 1.0,
+          "recall": 0.7777777777777778,
+          "f1": 0.875,
+          "support": 18
+        },
+        "copra-cake": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "corn": {
+          "precision": 0.5925925925925926,
+          "recall": 0.8727272727272727,
+          "f1": 0.7058823529411765,
+          "support": 55
+        },
+        "cotton": {
+          "precision": 0.8,
+          "recall": 0.6,
+          "f1": 0.6857142857142857,
+          "support": 20
+        },
+        "cotton-oil": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "cpi": {
+          "precision": 0.8333333333333334,
+          "recall": 0.5357142857142857,
+          "f1": 0.6521739130434783,
+          "support": 28
+        },
+        "cpu": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "crude": {
+          "precision": 0.8101851851851852,
+          "recall": 0.9259259259259259,
+          "f1": 0.8641975308641975,
+          "support": 189
+        },
+        "dfl": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "dlr": {
+          "precision": 0.75,
+          "recall": 0.7857142857142857,
+          "f1": 0.7674418604651163,
+          "support": 42
+        },
+        "dmk": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "earn": {
+          "precision": 0.9762989972652689,
+          "recall": 0.985280588776449,
+          "f1": 0.9807692307692307,
+          "support": 1087
+        },
+        "fuel": {
+          "precision": 0.8571428571428571,
+          "recall": 0.6,
+          "f1": 0.7058823529411765,
+          "support": 10
+        },
+        "gas": {
+          "precision": 0.5882352941176471,
+          "recall": 0.5882352941176471,
+          "f1": 0.5882352941176471,
+          "support": 17
+        },
+        "gnp": {
+          "precision": 0.7567567567567568,
+          "recall": 0.8,
+          "f1": 0.7777777777777778,
+          "support": 35
+        },
+        "gold": {
+          "precision": 0.8666666666666667,
+          "recall": 0.8666666666666667,
+          "f1": 0.8666666666666667,
+          "support": 30
+        },
+        "grain": {
+          "precision": 0.8993288590604027,
+          "recall": 0.9054054054054054,
+          "f1": 0.9023569023569024,
+          "support": 148
+        },
+        "groundnut": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "groundnut-oil": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "heat": {
+          "precision": 0.3333333333333333,
+          "recall": 0.6,
+          "f1": 0.42857142857142855,
+          "support": 5
+        },
+        "hog": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.4444444444444444,
+          "support": 6
+        },
+        "housing": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 4
+        },
+        "income": {
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "f1": 0.6,
+          "support": 7
+        },
+        "instal-debt": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "interest": {
+          "precision": 0.7954545454545454,
+          "recall": 0.8203125,
+          "f1": 0.8076923076923077,
+          "support": 128
+        },
+        "ipi": {
+          "precision": 0.9166666666666666,
+          "recall": 0.9166666666666666,
+          "f1": 0.9166666666666666,
+          "support": 12
+        },
+        "iron-steel": {
+          "precision": 0.7647058823529411,
+          "recall": 0.9285714285714286,
+          "f1": 0.8387096774193549,
+          "support": 14
+        },
+        "jet": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "jobs": {
+          "precision": 0.9333333333333333,
+          "recall": 0.6666666666666666,
+          "f1": 0.7777777777777778,
+          "support": 21
+        },
+        "l-cattle": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "lead": {
+          "precision": 0.6666666666666666,
+          "recall": 0.42857142857142855,
+          "f1": 0.5217391304347826,
+          "support": 14
+        },
+        "lei": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "lin-oil": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "livestock": {
+          "precision": 0.65625,
+          "recall": 0.875,
+          "f1": 0.75,
+          "support": 24
+        },
+        "lumber": {
+          "precision": 1.0,
+          "recall": 0.16666666666666666,
+          "f1": 0.2857142857142857,
+          "support": 6
+        },
+        "meal-feed": {
+          "precision": 0.3,
+          "recall": 0.15789473684210525,
+          "f1": 0.20689655172413793,
+          "support": 19
+        },
+        "money-fx": {
+          "precision": 0.7766497461928934,
+          "recall": 0.8742857142857143,
+          "f1": 0.8225806451612904,
+          "support": 175
+        },
+        "money-supply": {
+          "precision": 0.7631578947368421,
+          "recall": 0.8529411764705882,
+          "f1": 0.8055555555555556,
+          "support": 34
+        },
+        "naphtha": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "nat-gas": {
+          "precision": 0.6818181818181818,
+          "recall": 0.5,
+          "f1": 0.5769230769230769,
+          "support": 30
+        },
+        "nickel": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "nkr": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "nzdlr": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "oat": {
+          "precision": 0.2857142857142857,
+          "recall": 0.3333333333333333,
+          "f1": 0.3076923076923077,
+          "support": 6
+        },
+        "oilseed": {
+          "precision": 0.5918367346938775,
+          "recall": 0.6170212765957447,
+          "f1": 0.6041666666666666,
+          "support": 47
+        },
+        "orange": {
+          "precision": 1.0,
+          "recall": 0.8181818181818182,
+          "f1": 0.9,
+          "support": 11
+        },
+        "palladium": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "palm-oil": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058,
+          "support": 10
+        },
+        "palmkernel": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "pet-chem": {
+          "precision": 1.0,
+          "recall": 0.16666666666666666,
+          "f1": 0.2857142857142857,
+          "support": 12
+        },
+        "platinum": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        },
+        "potato": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "propane": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "rand": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "rape-oil": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "support": 3
+        },
+        "rapeseed": {
+          "precision": 0.5,
+          "recall": 0.4444444444444444,
+          "f1": 0.47058823529411764,
+          "support": 9
+        },
+        "reserves": {
+          "precision": 1.0,
+          "recall": 0.6111111111111112,
+          "f1": 0.7586206896551724,
+          "support": 18
+        },
+        "retail": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "support": 2
+        },
+        "rice": {
+          "precision": 0.9375,
+          "recall": 0.625,
+          "f1": 0.75,
+          "support": 24
+        },
+        "rubber": {
+          "precision": 0.9,
+          "recall": 0.75,
+          "f1": 0.8181818181818182,
+          "support": 12
+        },
+        "rye": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "ship": {
+          "precision": 0.8048780487804879,
+          "recall": 0.7415730337078652,
+          "f1": 0.7719298245614035,
+          "support": 89
+        },
+        "silver": {
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454,
+          "support": 8
+        },
+        "sorghum": {
+          "precision": 0.5454545454545454,
+          "recall": 0.6,
+          "f1": 0.5714285714285714,
+          "support": 10
+        },
+        "soy-meal": {
+          "precision": 0.375,
+          "recall": 0.23076923076923078,
+          "f1": 0.2857142857142857,
+          "support": 13
+        },
+        "soy-oil": {
+          "precision": 0.16666666666666666,
+          "recall": 0.09090909090909091,
+          "f1": 0.11764705882352941,
+          "support": 11
+        },
+        "soybean": {
+          "precision": 0.59375,
+          "recall": 0.5757575757575758,
+          "f1": 0.5846153846153846,
+          "support": 33
+        },
+        "strategic-metal": {
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "f1": 0.16666666666666666,
+          "support": 11
+        },
+        "sugar": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 36
+        },
+        "sun-meal": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "sun-oil": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "f1": 0.2857142857142857,
+          "support": 2
+        },
+        "sunseed": {
+          "precision": 0.375,
+          "recall": 0.6,
+          "f1": 0.46153846153846156,
+          "support": 5
+        },
+        "tea": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "tin": {
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1": 0.9565217391304348,
+          "support": 12
+        },
+        "trade": {
+          "precision": 0.8333333333333334,
+          "recall": 0.7692307692307693,
+          "f1": 0.8,
+          "support": 117
+        },
+        "veg-oil": {
+          "precision": 0.8148148148148148,
+          "recall": 0.5945945945945946,
+          "f1": 0.6875,
+          "support": 37
+        },
+        "wheat": {
+          "precision": 0.6470588235294118,
+          "recall": 0.9295774647887324,
+          "f1": 0.7630057803468208,
+          "support": 71
+        },
+        "wpi": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315,
+          "support": 10
+        },
+        "yen": {
+          "precision": 0.6428571428571429,
+          "recall": 0.6923076923076923,
+          "f1": 0.6666666666666666,
+          "support": 13
+        },
+        "zinc": {
+          "precision": 0.9166666666666666,
+          "recall": 0.8461538461538461,
+          "f1": 0.88,
+          "support": 13
+        }
+      },
+      "frequency_slices": {
+        "rare": {
+          "label_count": 52,
+          "macro_f1": 0.2993417932409725
+        },
+        "medium": {
+          "label_count": 27,
+          "macro_f1": 0.7624427205077069
+        },
+        "frequent": {
+          "label_count": 11,
+          "macro_f1": 0.8350777356485316
+        }
+      }
+    }
+  }
+}
